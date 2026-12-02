@@ -65,7 +65,6 @@
   }
   .inspector { position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow: auto; }
   .main { display: grid; gap: 16px; min-width: 0; }
-  .main .stage { order: -1; }
   .content { padding: 4px 0; }
   .content textarea { min-height: 110px; font-size: 17px; }
   @media (max-width: 920px) {
@@ -321,7 +320,8 @@
   .stage .printbar { border-top: 1px solid var(--line); }
   .stage-area { min-height: 120px; padding: 22px 14px 16px; }
   .content .group { padding-bottom: 12px; }
-  .content textarea { min-height: 46px; }
+  .content textarea { line-height: 1.4; min-height: calc(4 * 1.4em + 12px); }
+  .printcard .stage-foot { border-top: 0; }
   .chip { padding: 1px 8px; font-size: 11px; }
   .group-head .hint { margin-right: auto; margin-left: -2px; }
   .group-head h2 { margin-right: auto; }
@@ -459,10 +459,19 @@
   <div class="main">
     <p id="unsupported" class="card notice hidden">このブラウザはWebUSB / Web Bluetoothに対応していません。Chrome または Edge で開いてください。</p>
 
+    <section class="card stage">
+      <div class="stage-area" id="stage">
+        <div class="tape-wrap">
+          <div class="tape" id="tape"><canvas id="preview"></canvas></div>
+          <div class="dim" id="dim"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="card content">
       <div class="group">
         <div class="group-head">
-          <h2>内容</h2>
+          <h2>テキスト</h2>
           <span class="hint" id="labelName"></span>
           <button class="btn" id="symbolBtn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
@@ -478,7 +487,7 @@
           </button>
         </div>
         <div class="field">
-          <textarea id="text" placeholder="ラベルの文字（改行で複数行。空欄ならコードだけ）">ネームランド</textarea>
+          <textarea id="text" rows="4" placeholder="ラベルの文字（改行で複数行。空欄ならコードだけ）">ネームランド</textarea>
         </div>
         <div class="field row">
           <div>
@@ -519,13 +528,7 @@
       </div>
     </section>
 
-    <section class="card stage">
-      <div class="stage-area" id="stage">
-        <div class="tape-wrap">
-          <div class="tape" id="tape"><canvas id="preview"></canvas></div>
-          <div class="dim" id="dim"></div>
-        </div>
-      </div>
+    <section class="card printcard">
       <div class="stage-foot">
         <div class="chips" id="info"></div>
         <div class="seg small" id="previewMode">
@@ -547,7 +550,6 @@
       </div>
       <div id="warn"></div>
     </section>
-
   </div>
 </div>
 
@@ -602,6 +604,6 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=1.1.42"></script>
+<script type="module" src="app.js?v=1.1.43"></script>
 </body>
 </html>

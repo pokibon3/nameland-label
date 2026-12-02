@@ -2,12 +2,12 @@
 // App files are network-first (edits show up immediately while the server
 // runs) and fall back to the cache when it is not running.
 
-const CACHE = 'nameland-v47';
+const CACHE = 'nameland-v48';
 const SHELL = [
   './',
   './index.html',
-  './app.js?v=1.1.42',
-  './printer.js?v=1.1.42',
+  './app.js?v=1.1.43',
+  './printer.js?v=1.1.43',
   './raster.js',
   './fonts.js',
   './barcode.js',
